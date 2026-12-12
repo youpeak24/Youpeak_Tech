@@ -1,0 +1,10 @@
+# https://www.youpeaktech.com/robots.txt
+# Everything public is crawlable by search engines, social scrapers and AI/answer engines.
+# To opt out of one crawler, add a block such as:
+#   User-agent: GPTBot
+#   Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.youpeaktech.com/sitemap.xml
