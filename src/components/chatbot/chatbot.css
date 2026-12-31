@@ -43,8 +43,12 @@
 .cbx *::after {
   box-sizing: border-box;
 }
+<<<<<<< HEAD
 /* :where keeps this reset weaker than the class rules below, so button colours apply */
 :where(.cbx) :where(button) {
+=======
+.cbx button {
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   font: inherit;
   color: inherit;
   margin: 0;

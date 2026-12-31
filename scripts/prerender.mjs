@@ -31,12 +31,17 @@ const fail = (msg) => {
 const entryFile = ['entry-server.js', 'entry-server.mjs'].map((f) => path.join(ssrDir, f)).find(existsSync)
 if (!entryFile) fail('SSR bundle not found in dist-ssr/. Run `npm run build` (not `vite build` alone).')
 const ssr = await import(pathToFileURL(entryFile).href)
+<<<<<<< HEAD
 const { render, sourceOf, PAGES, SITE, buildHead, renderHeadHtml, buildSitemap, buildLlmsTxt } = ssr
+=======
+const { render, PAGES, NOT_FOUND, SITE, buildHead, renderHeadHtml, buildSitemap, buildLlmsTxt } = ssr
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8').replace(/<!--\s*Per-page <title>[\s\S]*?-->\s*/, '')
 if (!template.includes(HEAD_MARK)) fail(`index.html is missing the ${HEAD_MARK} placeholder.`)
 if (!template.includes(APP_MARK)) fail(`index.html is missing the ${APP_MARK} placeholder.`)
 
+<<<<<<< HEAD
 /* ---- per-route preloads --------------------------------------------------- */
 // Each page is its own chunk. Listing its files in the HTML lets the browser fetch them straight away, and
 // brings in any page-specific CSS before the first paint.
@@ -66,16 +71,24 @@ function preloads(route) {
   ].join('\n    ')
 }
 
+=======
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 /* ---- helpers ------------------------------------------------------------ */
 const outFile = (route) => (route === '/' ? path.join(dist, 'index.html') : path.join(dist, route.slice(1), 'index.html'))
 
 const today = () => new Date().toISOString().slice(0, 10)
 
+<<<<<<< HEAD
 const hasGit = existsSync(path.join(root, '.git'))
 
 function lastModified(sources) {
   const files = sources.filter((f) => existsSync(path.join(root, f)))
   if (hasGit) try {
+=======
+function lastModified(sources) {
+  const files = sources.filter((f) => existsSync(path.join(root, f)))
+  try {
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
     // Uncommitted edits to the page's sources => it is "modified today".
     const dirty = execFileSync('git', ['status', '--porcelain', '--', ...files], { cwd: root, encoding: 'utf8' }).trim()
     if (dirty) return today()
@@ -114,10 +127,17 @@ function check(route, page, html) {
   if (html.length < 800) problems.push(`${where}: rendered body looks empty`)
 }
 
+<<<<<<< HEAD
 async function assemble(route) {
   const head = buildHead(route)
   const body = await render(route)
   const html = template.replace(HEAD_MARK, () => `${renderHeadHtml(head)}\n    ${preloads(route)}`).replace(APP_MARK, () => body)
+=======
+function assemble(route) {
+  const head = buildHead(route)
+  const body = render(route)
+  const html = template.replace(HEAD_MARK, () => renderHeadHtml(head)).replace(APP_MARK, () => body)
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
   for (const t of head.tags.filter((x) => x.tag === 'script')) {
     try {
@@ -130,22 +150,32 @@ async function assemble(route) {
 }
 
 const routes = Object.keys(PAGES)
+<<<<<<< HEAD
 const bodies = {}
 for (const route of routes) {
   const { html, body } = await assemble(route)
   bodies[route] = body
+=======
+for (const route of routes) {
+  const { html, body } = assemble(route)
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   check(route, PAGES[route], body)
   write(outFile(route), html)
 }
 
 // 404 page: real 404 status is provided by the host (Vercel serves dist/404.html for unknown URLs).
 {
+<<<<<<< HEAD
   const { html, body } = await assemble('/404')
+=======
+  const { html, body } = assemble('/404')
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   if ((body.match(/<h1[\s>]/g) || []).length !== 1) problems.push('/404: expected exactly one <h1>')
   if (!html.includes('noindex')) problems.push('/404: missing noindex')
   write(path.join(dist, '404.html'), html)
 }
 
+<<<<<<< HEAD
 /* ---- internal links and images ------------------------------------------ */
 for (const [route, body] of Object.entries(bodies)) {
   for (const [, href] of body.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
@@ -161,6 +191,10 @@ for (const [route, body] of Object.entries(bodies)) {
 
 /* ---- sitemap / robots / llms -------------------------------------------- */
 const lastmods = Object.fromEntries(routes.map((r) => [r, PAGES[r].lastmod ?? lastModified(PAGES[r].sources)]))
+=======
+/* ---- sitemap / robots / llms -------------------------------------------- */
+const lastmods = Object.fromEntries(routes.map((r) => [r, lastModified(PAGES[r].sources)]))
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 write(path.join(dist, 'sitemap.xml'), buildSitemap(lastmods))
 const robots = readFileSync(path.join(dist, 'robots.txt'), 'utf8')
 if (!robots.includes(`Sitemap: ${SITE.url}/sitemap.xml`)) problems.push('robots.txt must reference the sitemap URL')
@@ -173,5 +207,9 @@ if (problems.length) fail(`SEO checks failed:\n  - ${problems.join('\n  - ')}`)
 
 const files = readdirSync(dist)
 console.log(`\n✔ prerendered ${routes.length} routes + 404 for ${SITE.url}`)
+<<<<<<< HEAD
 for (const r of routes) console.log(`   ${r.padEnd(48)} ${String(PAGES[r].title.length).padStart(2)}c title  ${String(PAGES[r].description.length).padStart(3)}c desc  lastmod ${lastmods[r]}`)
+=======
+for (const r of routes) console.log(`   ${r.padEnd(10)} ${String(PAGES[r].title.length).padStart(2)}c title  ${String(PAGES[r].description.length).padStart(3)}c desc  lastmod ${lastmods[r]}`)
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 console.log(`✔ sitemap.xml + llms.txt written, robots.txt verified (${files.length} entries in dist/)\n`)

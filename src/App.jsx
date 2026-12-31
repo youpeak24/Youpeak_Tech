@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import { LazyMotion, MotionConfig } from 'framer-motion'
@@ -55,10 +56,29 @@ function useRouteChange(mainRef) {
     mainRef.current?.focus({ preventScroll: true })
   }, [pathname, hash, mainRef])
 }
+=======
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
+import AOSController from './components/AOSController'
+import FloatingSocialButtons from './components/FloatingSocialButtons'
+import Chatbot from './components/chatbot/Chatbot'
+import { chatConfig } from './components/chatbot/chatConfig'
+import Home from './pages/Home'
+import About from './pages/About'
+import Services from './pages/Services'
+import WhyUs from './pages/WhyUs'
+import Contact from './pages/Contact'
+import Projects from './pages/Projects'
+import { PrivacyPolicy, Terms } from './pages/Legal'
+import NotFound from './pages/NotFound'
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 export default function App() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
+<<<<<<< HEAD
   const mainRef = useRef(null)
   const [landed] = useState(pathname)
   const idle = useIdle()
@@ -91,3 +111,30 @@ export default function App() {
 function PageTransition({ animate, children }) {
   return <m.div initial={animate ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>{children}</m.div>
 }
+=======
+  return (
+    <div className="flex min-h-screen flex-col">
+      <ScrollToTop/>
+      <AOSController/>
+      <Header/>
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home/>}/>
+          <Route path="/about" element={<About/>}/>
+          <Route path="/services" element={<Services/>}/>
+          <Route path="/projects" element={<Projects/>}/>
+          <Route path="/previous-projects" element={<Navigate to="/projects" replace/>}/>
+          <Route path="/why-us" element={<WhyUs/>}/>
+          <Route path="/contact" element={<Contact/>}/>
+          <Route path="/privacy" element={<PrivacyPolicy/>}/>
+          <Route path="/terms" element={<Terms/>}/>
+          <Route path="*" element={<NotFound/>}/>
+        </Routes>
+      </main>
+      <Footer/>
+      <FloatingSocialButtons/>
+      <Chatbot config={chatConfig} page={pathname} onNavigate={navigate}/>
+    </div>
+  )
+}
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f

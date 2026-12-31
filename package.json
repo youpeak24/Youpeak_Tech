@@ -8,6 +8,7 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:client": "vite build",
     "lint": "eslint . --max-warnings=0",
+<<<<<<< HEAD
     "preview": "vite preview",
     "images": "node scripts/images.mjs",
     "posters": "node scripts/posters.mjs"
@@ -27,10 +28,23 @@
     "swiper": "^14.6.0",
     "three": "^0.188.0",
     "vite": "^8.4.6"
+=======
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "aos": "^2.3.4",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router-dom": "latest",
+    "vite": "latest"
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   },
   "devDependencies": {
     "@eslint/js": "latest",
     "autoprefixer": "latest",
+<<<<<<< HEAD
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "latest",
     "eslint-plugin-react-refresh": "latest",
@@ -38,6 +52,13 @@
     "playwright-core": "^1.66.1",
     "postcss": "latest",
     "sharp": "^0.35.6",
+=======
+    "eslint": "latest",
+    "eslint-plugin-react-hooks": "latest",
+    "eslint-plugin-react-refresh": "latest",
+    "globals": "latest",
+    "postcss": "latest",
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
     "tailwindcss": "^3.4.17"
   }
 }

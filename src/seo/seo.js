@@ -8,6 +8,7 @@
  *
  * This file must stay free of DOM / Node APIs so it runs in both places.
  */
+<<<<<<< HEAD
 import { company, socialLinks } from '../data/company.js'
 import { services, servicePath, getService } from '../data/services.js'
 import { projectsData, getProject } from '../data/projectsData.js'
@@ -15,15 +16,26 @@ import { caseStudies } from '../data/caseStudies.js'
 import { articles, authorOf, getArticle } from '../data/articles.js'
 import { industries } from '../data/industries.js'
 import { companyFaqs } from '../data/faqs.js'
+=======
+import { companyDetails, services, projectsData } from '../data/siteData'
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 export const SITE = {
   url: 'https://www.youpeaktech.com', // canonical origin = Vercel's primary domain (apex 308-redirects to www). https, no trailing slash
   name: 'Youpeak Tech',
+<<<<<<< HEAD
   legalName: company.legalName,
   alternateName: 'YouPeak Technologies',
   locale: 'en_IN',
   hreflang: 'en-IN',
   themeColor: '#ffffff',
+=======
+  legalName: companyDetails.legalName,
+  alternateName: 'YouPeak Technologies',
+  locale: 'en_IN',
+  hreflang: 'en-IN',
+  themeColor: '#0f4c81',
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   logo: '/youpeak-technologies-logo.png',
   logoWidth: 1003,
   logoHeight: 552,
@@ -37,6 +49,11 @@ export const SITE = {
   placename: 'Bangalore',
 }
 
+<<<<<<< HEAD
+=======
+const STREET = 'Unit 101, Oxford Towers, 139/88, Hal Old Airport, H.A.L II Stage, Bangalore North'
+
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 /**
  * Per-route SEO. `sources` = files whose last git change drives <lastmod> in the sitemap.
  * Keep titles <= ~60 chars and descriptions <= ~158 chars (checked at build time).
@@ -44,6 +61,7 @@ export const SITE = {
 export const PAGES = {
   '/': {
     title: 'Website, App & Software Company in Bangalore | Youpeak Tech',
+<<<<<<< HEAD
     description: 'Youpeak Tech is a Bangalore technology company building websites, web & mobile apps, custom software, e-commerce and automation for growing businesses.',
     breadcrumb: 'Home', schemaType: 'WebPage', changefreq: 'weekly', priority: 1.0,
     sources: ['src/pages/Home.jsx', 'src/data/services.js', 'src/data/projectsData.js', 'src/data/faqs.js'],
@@ -106,6 +124,84 @@ export const PAGES = {
     title: 'Terms & Conditions | Youpeak Tech',
     description: 'Terms for using the Youpeak Tech website and making service enquiries with YOUPEAK TECHNOLOGIES PRIVATE LIMITED.',
     breadcrumb: 'Terms & Conditions', schemaType: 'WebPage', changefreq: 'yearly', priority: 0.3, sources: ['src/pages/Terms.jsx'],
+=======
+    description:
+      'Youpeak Tech is a Bangalore technology company building websites, web & mobile apps, custom software, e-commerce and automation for growing businesses.',
+    breadcrumb: 'Home',
+    schemaType: 'WebPage',
+    changefreq: 'weekly',
+    priority: 1.0,
+    sources: ['src/pages/Home.jsx', 'src/data/siteData.js', 'src/data/projectsData.js'],
+  },
+  '/services': {
+    title: 'Web, App & Software Development Services | Youpeak Tech',
+    description:
+      'Web development, custom software, mobile apps, UI/UX, e-commerce, AI automation, cloud, branding and technical services from Youpeak Tech, Bangalore.',
+    breadcrumb: 'Services',
+    schemaType: 'CollectionPage',
+    changefreq: 'monthly',
+    priority: 0.9,
+    sources: ['src/pages/Services.jsx', 'src/data/siteData.js'],
+  },
+  '/projects': {
+    title: "Portfolio: Websites & Web Apps We've Built | Youpeak Tech",
+    description: `Browse ${projectsData.length} websites and platforms built by Youpeak Tech across video, travel, film, education, e-commerce, digital assets and more.`,
+    breadcrumb: 'Projects',
+    schemaType: 'CollectionPage',
+    changefreq: 'monthly',
+    priority: 0.8,
+    sources: ['src/pages/Projects.jsx', 'src/data/projectsData.js'],
+  },
+  '/about': {
+    title: 'About Youpeak Tech | Technology Solutions Company, Bangalore',
+    description:
+      'Meet Youpeak Tech, a Bangalore technology company creating reliable, modern and user-friendly digital products. Our mission, vision, values and company details.',
+    breadcrumb: 'About Us',
+    schemaType: 'AboutPage',
+    changefreq: 'monthly',
+    priority: 0.7,
+    sources: ['src/pages/About.jsx', 'src/data/siteData.js'],
+  },
+  '/why-us': {
+    title: 'Why Choose Youpeak Tech | Business-Focused Tech Partner',
+    description:
+      'Why businesses choose Youpeak Tech: we understand before building, keep solutions simple, communicate clearly and support you after launch.',
+    breadcrumb: 'Why Us',
+    schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: 0.6,
+    sources: ['src/pages/WhyUs.jsx'],
+  },
+  '/contact': {
+    title: 'Contact Youpeak Tech | Start Your Website or App Project',
+    description:
+      'Contact Youpeak Tech in Bangalore to discuss your website, app or software project. Call +91 93849 57775, email or send an enquiry. Mon-Sat, 9 AM-6 PM IST.',
+    breadcrumb: 'Contact',
+    schemaType: 'ContactPage',
+    changefreq: 'yearly',
+    priority: 0.8,
+    sources: ['src/pages/Contact.jsx', 'src/data/siteData.js'],
+  },
+  '/privacy': {
+    title: 'Privacy Policy | Youpeak Tech',
+    description:
+      'How YOUPEAK TECHNOLOGIES PRIVATE LIMITED collects, uses and protects information submitted through the Youpeak Tech website and contact form.',
+    breadcrumb: 'Privacy Policy',
+    schemaType: 'WebPage',
+    changefreq: 'yearly',
+    priority: 0.3,
+    sources: ['src/pages/Legal.jsx'],
+  },
+  '/terms': {
+    title: 'Terms & Conditions | Youpeak Tech',
+    description:
+      'Terms for using the Youpeak Tech website and making service enquiries with YOUPEAK TECHNOLOGIES PRIVATE LIMITED.',
+    breadcrumb: 'Terms & Conditions',
+    schemaType: 'WebPage',
+    changefreq: 'yearly',
+    priority: 0.3,
+    sources: ['src/pages/Legal.jsx'],
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   },
 }
 
@@ -117,6 +213,10 @@ export const NOT_FOUND = {
 }
 
 export const getPage = (path) => PAGES[path] || NOT_FOUND
+<<<<<<< HEAD
+=======
+export const indexablePaths = () => Object.keys(PAGES)
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 export const absUrl = (path = '/') => `${SITE.url}${path === '/' ? '/' : path}`
 
 /* -------------------------------------------------------------------------- */
@@ -145,11 +245,19 @@ function organizationNode() {
       caption: SITE.name,
     },
     image: absUrl(SITE.ogImage),
+<<<<<<< HEAD
     email: company.email,
     telephone: company.phoneE164,
     address: {
       '@type': 'PostalAddress',
       streetAddress: company.street,
+=======
+    email: companyDetails.email,
+    telephone: '+919384957775',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: STREET,
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
       addressLocality: 'Bangalore',
       addressRegion: 'Karnataka',
       postalCode: '560008',
@@ -167,16 +275,26 @@ function organizationNode() {
       {
         '@type': 'ContactPoint',
         contactType: 'customer support',
+<<<<<<< HEAD
         telephone: company.phoneE164,
         email: company.email,
+=======
+        telephone: '+919384957775',
+        email: companyDetails.email,
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
         areaServed: 'IN',
         availableLanguage: ['English'],
       },
     ],
     areaServed: { '@type': 'Country', name: 'India' },
+<<<<<<< HEAD
     identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: company.cin },
     knowsAbout: services.map((s) => s.title),
     sameAs: socialLinks.map((s) => s.url),
+=======
+    identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: companyDetails.cin },
+    knowsAbout: services.map((s) => s.title),
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   }
 }
 
@@ -192,6 +310,7 @@ function websiteNode() {
   }
 }
 
+<<<<<<< HEAD
 /** Trail of [path, label] pairs from Home to the page. Also drives the visible breadcrumb. */
 export function breadcrumbTrail(path) {
   const page = PAGES[path]
@@ -267,12 +386,79 @@ const imageOf = (page) => ({
   url: absUrl(page.image ?? SITE.ogImage), width: page.imageWidth ?? SITE.ogImageWidth, height: page.imageHeight ?? SITE.ogImageHeight,
   alt: page.imageAlt ?? SITE.ogImageAlt, type: page.image ? 'image/jpeg' : 'image/png',
 })
+=======
+function breadcrumbNode(path, page) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${absUrl(path)}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absUrl('/') },
+      { '@type': 'ListItem', position: 2, name: page.breadcrumb, item: absUrl(path) },
+    ],
+  }
+}
+
+function servicesListNode() {
+  return {
+    '@type': 'ItemList',
+    '@id': `${absUrl('/services')}#services`,
+    name: 'Youpeak Tech services',
+    itemListElement: services.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Service',
+        name: s.title,
+        serviceType: s.title,
+        description: s.text,
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'Country', name: 'India' },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${s.title} services`,
+          itemListElement: s.items.map((name) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name },
+          })),
+        },
+      },
+    })),
+  }
+}
+
+function projectsListNode() {
+  return {
+    '@type': 'ItemList',
+    '@id': `${absUrl('/projects')}#projects`,
+    name: 'Websites and platforms built by Youpeak Tech',
+    numberOfItems: projectsData.length,
+    itemListElement: projectsData.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: p.title,
+        description: p.desc,
+        url: p.link,
+        image: absUrl(p.image),
+        dateCreated: p.year,
+        keywords: p.tech.join(', '),
+        creator: { '@id': ORG_ID },
+      },
+    })),
+  }
+}
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 export function buildJsonLd(path) {
   const page = PAGES[path]
   if (!page) return null // 404: no structured data
+<<<<<<< HEAD
   const image = imageOf(page)
   const main = mainNode(path)
+=======
+
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   const webPage = {
     '@type': page.schemaType,
     '@id': `${absUrl(path)}#webpage`,
@@ -281,6 +467,7 @@ export function buildJsonLd(path) {
     description: page.description,
     inLanguage: SITE.hreflang,
     isPartOf: { '@id': SITE_ID },
+<<<<<<< HEAD
     primaryImageOfPage: { '@type': 'ImageObject', url: image.url, width: image.width, height: image.height },
   }
   if (path !== '/') webPage.breadcrumb = { '@id': `${absUrl(path)}#breadcrumb` }
@@ -291,6 +478,26 @@ export function buildJsonLd(path) {
   if (path !== '/') graph.push(breadcrumbNode(path))
   if (main) graph.push(main)
   if (path === '/about') graph.push(personNode())
+=======
+    about: { '@id': ORG_ID },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: absUrl(SITE.ogImage),
+      width: SITE.ogImageWidth,
+      height: SITE.ogImageHeight,
+    },
+  }
+  if (path !== '/') webPage.breadcrumb = { '@id': `${absUrl(path)}#breadcrumb` }
+  if (path === '/services') webPage.mainEntity = { '@id': `${absUrl('/services')}#services` }
+  if (path === '/projects') webPage.mainEntity = { '@id': `${absUrl('/projects')}#projects` }
+  if (path === '/contact' || path === '/about') webPage.mainEntity = { '@id': ORG_ID }
+
+  const graph = [organizationNode(), websiteNode(), webPage]
+  if (path !== '/') graph.push(breadcrumbNode(path, page))
+  if (path === '/services') graph.push(servicesListNode())
+  if (path === '/projects') graph.push(projectsListNode())
+
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
@@ -306,7 +513,11 @@ export function buildHead(path) {
   const page = getPage(path)
   const noindex = Boolean(page.noindex)
   const url = absUrl(path)
+<<<<<<< HEAD
   const image = imageOf(page)
+=======
+  const image = absUrl(SITE.ogImage)
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   const robots = noindex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
@@ -333,12 +544,17 @@ export function buildHead(path) {
   }
 
   tags.push(
+<<<<<<< HEAD
     prop('og:type', page.ogType ?? 'website'),
+=======
+    prop('og:type', 'website'),
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
     prop('og:site_name', SITE.name),
     prop('og:locale', SITE.locale),
     prop('og:title', page.title),
     prop('og:description', page.description),
     prop('og:url', url),
+<<<<<<< HEAD
     prop('og:image', image.url),
     prop('og:image:secure_url', image.url),
     prop('og:image:type', image.type),
@@ -350,6 +566,19 @@ export function buildHead(path) {
     meta('twitter:description', page.description),
     meta('twitter:image', image.url),
     meta('twitter:image:alt', image.alt),
+=======
+    prop('og:image', image),
+    prop('og:image:secure_url', image),
+    prop('og:image:type', 'image/png'),
+    prop('og:image:width', String(SITE.ogImageWidth)),
+    prop('og:image:height', String(SITE.ogImageHeight)),
+    prop('og:image:alt', SITE.ogImageAlt),
+    meta('twitter:card', 'summary_large_image'),
+    meta('twitter:title', page.title),
+    meta('twitter:description', page.description),
+    meta('twitter:image', image),
+    meta('twitter:image:alt', SITE.ogImageAlt),
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   )
 
   const jsonLd = buildJsonLd(path)
@@ -389,7 +618,11 @@ const xmlEsc = (v) =>
 
 /** lastmods: { [path]: 'YYYY-MM-DD' } */
 export function buildSitemap(lastmods = {}) {
+<<<<<<< HEAD
   const urls = Object.keys(PAGES).map((path) => {
+=======
+  const urls = indexablePaths().map((path) => {
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
     const page = PAGES[path]
     let images = ''
     if (path === '/projects') {
@@ -416,6 +649,7 @@ export function buildLlmsTxt() {
 
 > ${SITE.description}
 
+<<<<<<< HEAD
 ${SITE.legalName} is based at ${company.address}. Business hours: ${company.hours}. Phone: ${company.phoneDisplay}. Email: ${company.email}.
 
 ## Services
@@ -436,6 +670,23 @@ ${link('/industries', 'Industries', industries.map((i) => i.title).join(', '))}
 ${link('/projects', 'All projects')}
 ${link('/insights', 'All insights')}
 ${link('/contact', 'Contact', 'phone, email, WhatsApp and enquiry form')}
+=======
+${SITE.legalName} is based at ${companyDetails.address}. Business hours: ${companyDetails.hours}. Phone: ${companyDetails.phoneDisplay}. Email: ${companyDetails.email}.
+
+## Pages
+${link('/', 'Home', 'overview of Youpeak Tech')}
+${link('/services', 'Services', services.map((s) => s.title).join(', '))}
+${link('/projects', 'Projects', `${projectsData.length} websites and platforms we have built`)}
+${link('/about', 'About', 'mission, vision, values and registered company details')}
+${link('/why-us', 'Why Us', 'our working principles and approach')}
+${link('/contact', 'Contact', 'phone, email, WhatsApp and enquiry form')}
+
+## Services
+${services.map((s) => `- ${s.title}: ${s.text}`).join('\n')}
+
+## Selected projects
+${projectsData.map((p) => `- ${p.link ? `[${p.title}](${p.link})` : p.title} (${p.year}, ${p.status}): ${p.desc}`).join('\n')}
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 ## Legal
 ${link('/privacy', 'Privacy Policy')}

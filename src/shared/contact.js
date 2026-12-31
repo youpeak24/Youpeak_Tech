@@ -1,5 +1,9 @@
 /**
+<<<<<<< HEAD
  * Contact form rules shared by the browser (src/components/EnquiryForm.jsx) and the server (api/contact.js),
+=======
+ * Contact form rules shared by the browser (src/pages/Contact.jsx) and the server (api/contact.js),
+>>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
  * so both always agree on what a valid enquiry is. Keep this file free of imports and browser/Node APIs.
  */
 
