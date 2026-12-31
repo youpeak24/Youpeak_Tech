@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --muted: 100 116 139; }
+  * { @apply border-line; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply m-0 overflow-x-clip bg-white font-sans text-midnight antialiased; }
+  h1, h2, h3, h4 { @apply font-display; text-wrap: balance; }
+  @screen sm { p { text-wrap: pretty; } }
+  ::selection { background: #2563EB; color: #fff; }
+  :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; border-radius: 4px; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8; }
+  .band { @apply py-14 sm:py-20 lg:py-28; }
+  /* Page sections are white and separated by a hairline. The tint is only for small panels inside them. */
+  .panel { --muted: 82 97 120; @apply rounded-panel bg-tint; }
+
+  .h-display { @apply font-display text-[clamp(2.1rem,10.2vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-6xl lg:text-[4.1rem]; }
+  .h-page { @apply font-display text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]; }
+  .h-section { @apply font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.028em] sm:text-4xl lg:text-[2.75rem]; }
+  .h-sub { @apply font-display text-xl font-semibold leading-snug tracking-[-0.015em]; }
+  .lede { @apply text-[1.0625rem] leading-7 text-muted sm:text-lg sm:leading-8; }
+
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3 text-[0.95rem] font-semibold transition duration-300 ease-out; }
+  .btn-primary { @apply btn bg-electric text-white hover:bg-electric-dark active:translate-y-px; }
+  .btn-outline { @apply btn border border-line bg-white text-midnight hover:border-electric hover:text-electric; }
+  .btn svg, .link-arrow svg { @apply transition-transform duration-300 ease-out; }
+  .btn:hover svg.nudge, .link-arrow:hover svg { transform: translateX(3px); }
+  .link-arrow { @apply inline-flex items-center gap-1.5 font-semibold text-electric; }
+
+  .field { @apply min-h-12 w-full rounded-xl border border-[#8A9BB3] bg-white px-4 text-base text-midnight transition placeholder:text-[#64748B] hover:border-navy focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric/25; }
+  .field[aria-invalid='true'] { @apply border-red-600; }
+
+  /* Long-form article and legal text */
+  .prose-yp { @apply text-[1.0625rem] leading-8 text-[#33435C]; }
+  .prose-yp > * + * { @apply mt-5; }
+  .prose-yp h2 { @apply mt-14 text-2xl font-semibold leading-snug tracking-[-0.02em] text-midnight sm:text-[1.75rem]; }
+  .prose-yp h3 { @apply mt-9 text-xl font-semibold tracking-[-0.015em] text-midnight; }
+  .prose-yp a { @apply font-medium text-electric underline decoration-electric/40 underline-offset-4 hover:decoration-electric; }
+  .prose-yp ul, .prose-yp ol { @apply space-y-2.5 pl-6; }
+  .prose-yp ul { @apply list-disc marker:text-electric; }
+  .prose-yp ol { @apply list-decimal marker:font-semibold marker:text-electric; }
+  .prose-yp strong { @apply font-semibold text-midnight; }
+  .prose-yp table { @apply w-full border-collapse text-left text-sm leading-6 sm:min-w-[36rem] sm:text-base; }
+  .prose-yp th { @apply border-b-2 border-midnight py-3 pr-3 align-bottom sm:pr-5 font-semibold text-midnight; }
+  .prose-yp td { @apply border-b py-3 pr-3 align-top sm:pr-5; }
+}
+
+@layer utilities {
+  /* Contour lines, echoing the peak in the logo. Decorative only. */
+  .contours {
+    background-image: repeating-radial-gradient(ellipse 60% 90% at 85% 110%, transparent 0 34px, rgba(37, 99, 235, .07) 34px 35px);
+  }
+}
+
+/* A hairline between neighbouring white sections. */
+main section + section:not(.no-rule), main article + section { border-top: 1px solid #DCE5F0; }
+
+/* Phones: the floating WhatsApp and chat buttons step aside while reading down or typing in a form, and return on scrolling up. */
+@media (max-width: 767px) {
+  .float-btn, .cbx:not(.is-open) { transition: transform .35s cubic-bezier(.22,1,.36,1), visibility .35s; }
+  html[data-scroll='down'] .float-btn:not(:focus-within), html[data-scroll='down'] .cbx:not(.is-open):not(:focus-within),
+  html:has(form .field:focus) .float-btn, html:has(form .field:focus) .cbx:not(.is-open) { transform: translateY(12rem); visibility: hidden; }
+  .cbx .cbx-launcher { width: 52px; height: 52px; box-shadow: 0 6px 14px -4px rgba(7, 20, 38, .4); }
+}
+
+/* Phones held sideways: a smaller, wider headline leaves room for the text and buttons. */
+@media (max-height: 480px) and (orientation: landscape) {
+  h1.h-display { max-width: none; font-size: 2.35rem; }
+  h1.h-page { font-size: 2.1rem; }
+}
+
+/* 3D stage: the poster is always in the HTML, the live canvas fades in over it. */
+.stage { position: relative; }
+.stage-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.stage-canvas.is-live { opacity: 1; }
+.stage-poster { transition: opacity .6s ease .3s; }
+.stage-poster.is-hidden { opacity: 0; }
+.stage-loading::after {
+  content: ''; position: absolute; left: 50%; bottom: 6%; width: 5rem; height: 2px; margin-left: -2.5rem; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #06B6D4, transparent) no-repeat; background-size: 50% 100%;
+  animation: sweep 1.2s ease-in-out infinite;
+}
+@keyframes sweep { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+
+.route-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 90; background: #06B6D4; transform-origin: left; animation: route 2.4s cubic-bezier(.1,.7,.2,1) forwards; }
+@keyframes route { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
+
+/* Scroll-linked entrance. Browsers without scroll timelines simply show the content. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes rise { from { transform: translateY(36px); } to { transform: none; } }
+  }
+  .tilt { transition: transform .5s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .tilt .tilt-pop { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+  .tilt:hover .tilt-pop { transform: translateZ(48px) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
