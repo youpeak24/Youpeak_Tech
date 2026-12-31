@@ -7,11 +7,7 @@
   "display": "standalone",
   "lang": "en-IN",
   "background_color": "#ffffff",
-<<<<<<< HEAD
   "theme_color": "#ffffff",
-=======
-  "theme_color": "#0f4c81",
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   "icons": [
     {
       "src": "/icon-192.png",

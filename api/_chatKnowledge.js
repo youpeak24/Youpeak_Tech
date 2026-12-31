@@ -3,7 +3,6 @@
  *
  * This is what "trains" the chatbot: the model answers ONLY from the facts below. The portfolio is
  * imported from src/data/projectsData.js (plain data, so it stays in sync with the Projects page);
-<<<<<<< HEAD
  * the company details, services and company questions come from the same data files the pages use, so
  * they stay in sync. Files starting with "_" are not exposed as API routes by Vercel.
  */
@@ -12,18 +11,10 @@ import { company } from '../src/data/company.js'
 import { services, servicePath } from '../src/data/services.js'
 import { articles } from '../src/data/articles.js'
 import { processSteps } from '../src/data/process.js'
-=======
- * the company details and service list mirror src/data/siteData.js, which is not imported here
- * because it pulls in UI icon code. If you change services or company details on the site, update
- * them below too. Files starting with "_" are not exposed as API routes by Vercel.
- */
-import { projectsData } from '../src/data/projectsData.js'
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 const SITE_URL = 'https://www.youpeaktech.com'
 
 const COMPANY = {
-<<<<<<< HEAD
   brand: company.brandName,
   legalName: company.legalName,
   phone: company.phoneDisplay,
@@ -39,33 +30,6 @@ const COMPANY = {
 const SERVICE_TEXT = services.map((s, i) => `${i + 1}. [${s.title}](${servicePath(s.slug)}): ${s.text} Includes: ${s.items.join(', ')}.`).join('\n')
 const PROCESS_TEXT = processSteps.map((p) => `${p.title}: ${p.text}`).join(' ')
 const ARTICLE_TEXT = articles.map((a) => `- [${a.title}](/insights/${a.slug})`).join('\n')
-=======
-  brand: 'Youpeak Tech',
-  legalName: 'YOUPEAK TECHNOLOGIES PRIVATE LIMITED',
-  phone: '+91 93849 57775',
-  email: 'info@youpeaktech.com',
-  whatsapp: 'https://wa.me/919384957775',
-  address: 'Unit 101, Oxford Towers, 139/88, Hal Old Airport, H.A.L II Stage, Bangalore North, Bangalore - 560008, Karnataka',
-  cin: 'U63120KA2026PTC228028',
-  pan: 'AACCY2908A',
-  tan: 'BLRY04289F',
-  hours: 'Monday – Saturday, 9:00 AM – 6:00 PM IST',
-}
-
-const SERVICES = [
-  ['Web Development', 'Professional websites and web applications designed to be fast, responsive and easy to use.', 'Business Websites, Corporate Websites, Landing Pages, Web Applications, Website Redesign, Website Maintenance'],
-  ['Software Development', 'Custom software solutions designed around specific business requirements and workflows.', 'Business Software, Management Systems, Internal Applications, CRM Solutions, Workflow Systems, Custom Platforms'],
-  ['Mobile App Development', 'Modern mobile applications built to provide smooth and reliable experiences.', 'Android Applications, iOS Applications, Cross-Platform Applications, Business Applications, Customer Applications'],
-  ['UI/UX Design', 'Clean and user-friendly interfaces designed around real users and business goals.', 'Website Design, App Design, Wireframes, User Flows, Interactive Prototypes, Interface Redesign'],
-  ['E-Commerce Solutions', 'Online stores and digital commerce solutions designed to make selling online simple.', 'Online Stores, Product Catalogues, Shopping Cart, Order Management, Customer Accounts, Payment Integration'],
-  ['AI & Automation', 'Practical automation and intelligent solutions that help simplify repetitive business processes.', 'Workflow Automation, AI Assistants, Chatbots, Business Automation, System Integration'],
-  ['Cloud Solutions', 'Reliable cloud-based solutions for hosting, deployment and application infrastructure.', 'Cloud Deployment, Application Hosting, Database Setup, System Configuration, Maintenance'],
-  ['Branding', 'Professional digital branding solutions that help businesses maintain a consistent identity.', 'Brand Identity, Logo Design, Digital Branding, Social Media Branding, Website Branding'],
-  ['Technical Solutions', 'Custom technical services, integrations and support for different business requirements.', 'API Integration, System Integration, Technical Support, Existing System Improvements, Performance Improvements, Custom Requirements'],
-]
-
-const SERVICE_TEXT = SERVICES.map(([t, d, items], i) => `${i + 1}. ${t}: ${d} Includes: ${items}.`).join('\n')
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 
 const PROJECT_TEXT = projectsData
   .map((p) => `- ${p.title} (${p.year}, ${p.status}): ${p.desc} Built with: ${p.tech.join(', ')}.${p.link ? ` Live site: ${p.link}` : ' Not online yet.'}`)
@@ -75,12 +39,8 @@ const KNOWLEDGE = `
 # ABOUT THE COMPANY
 - Brand: ${COMPANY.brand}. Legal entity: ${COMPANY.legalName} (also written "YouPeak Technologies").
 - A Bangalore-based technology company that builds websites, web and mobile apps, custom software, e-commerce, branding and automation for businesses across sectors.
-<<<<<<< HEAD
 - Headline of the site: "Building Digital Experiences That Move Businesses Forward."
 - Chief Executive Officer: ${company.ceo.name} (${company.ceo.url}).
-=======
-- Headline of the site: "Technology That Helps Your Business ..." — "modern websites, applications, software and digital solutions designed to help businesses work smarter and grow with confidence."
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 - Approach: "understand the requirement, plan carefully, build properly and create a solution that is easy to use and maintain." Thoughtful design + practical development.
 - Mission: to provide practical and reliable digital solutions that help businesses use technology effectively. Vision: to help businesses grow through simple, modern and meaningful technology solutions.
 - Values: Quality, Simplicity, Transparency, Innovation, Responsibility, Improvement.
@@ -89,15 +49,12 @@ const KNOWLEDGE = `
 # SERVICES (9 areas)
 ${SERVICE_TEXT}
 
-<<<<<<< HEAD
 # DEVELOPMENT PROCESS (seven stages)
 ${PROCESS_TEXT}
 
 # GUIDES ON THE SITE (link to one when it answers the question)
 ${ARTICLE_TEXT}
 
-=======
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 # PORTFOLIO / PROJECTS (the site's Projects page; each is marked "Live" or "Coming Soon")
 ${PROJECT_TEXT}
 When recommending examples, pick the ones that match the visitor's industry (e.g. travel: VK Vacations; film/media: VKS Film Production, Vibe Media Networks; education: VK IAS Academy; retail/e-commerce: VK Time, VK Perfumes; jewellery: VK Gold; apps/platforms: YouPeak, SI Coin; foundations/non-profit: Fairclaim Foundation; personal websites: S Vijay Krishnan). Only describe a project using the text above.
@@ -113,17 +70,10 @@ When recommending examples, pick the ones that match the visitor's industry (e.g
 - The Contact page also has an enquiry form (name, email, phone, company, service required, project details). For the most dependable and fastest response, recommend calling, WhatsApp or e-mail first, and mention the [Contact page](/contact) for the details and the form.
 
 # WEBSITE PAGES
-<<<<<<< HEAD
 - [Home](/) · [About](/about) (company, mission, vision, values, registered entity details) · [Services](/services) · [Projects](/projects) (portfolio and case studies) · [Industries](/industries) · [Insights](/insights) (guides) · [Contact](/contact) · [Privacy Policy](/privacy) · [Terms](/terms)
 
 # WHAT THE WEBSITE DOES NOT SAY (so you do not know it)
 - Prices, packages, rate cards, typical budgets, project timelines/durations, team size, staff other than the CEO, founders, client testimonials, awards, years of experience, number of projects, certifications, or a guarantee of results.
-=======
-- [Home](/) · [About](/about) (company, mission, vision, values, registered entity details) · [Services](/services) · [Projects](/projects) (previous projects) · [Why Us](/why-us) · [Contact](/contact) · [Privacy Policy](/privacy) · [Terms](/terms)
-
-# WHAT THE WEBSITE DOES NOT SAY (so you do not know it)
-- Prices, packages, rate cards, typical budgets, project timelines/durations, team size, named staff or founders, client testimonials, awards, years of experience, number of projects, certifications, or a guarantee of results.
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 - For any of these, say clearly that it is not published and that the team gives an estimate after understanding the requirement. Never quote a price or promise a delivery date. You may say that cost and time depend on scope.
 - You may explain general technology concepts briefly (e.g. what a CRM or a landing page is) when it helps a visitor decide what to ask for, but do not give technical consulting beyond that, and do not claim Youpeak Tech has done something that isn't listed.
 `

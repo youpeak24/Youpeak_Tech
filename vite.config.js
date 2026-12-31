@@ -55,13 +55,9 @@ function devApi(env) {
 export default defineConfig(({ mode }) => {
   for (const key of injected) delete process.env[key]
   injected.clear()
-<<<<<<< HEAD
   return {
     plugins: [react(), devApi(loadEnv(mode, process.cwd(), ''))],
     // The prerender step reads the manifest to preload each page's own files, then deletes it.
     build: { manifest: true, chunkSizeWarningLimit: 900 },
   }
-=======
-  return { plugins: [react(), devApi(loadEnv(mode, process.cwd(), ''))] }
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
 })

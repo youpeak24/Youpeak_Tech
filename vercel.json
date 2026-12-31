@@ -2,16 +2,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-<<<<<<< HEAD
     { "source": "/previous-projects", "destination": "/projects", "permanent": true },
     { "source": "/portfolio", "destination": "/projects", "permanent": true },
     { "source": "/why-us", "destination": "/about", "permanent": true },
     { "source": "/blog", "destination": "/insights", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true }
-=======
-    { "source": "/previous-projects", "destination": "/projects", "permanent": true }
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
   ],
   "headers": [
     {
@@ -29,11 +25,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-<<<<<<< HEAD
       "source": "/(.*\\.(?:png|webp|avif|ico|jpg|jpeg|svg|webmanifest))",
-=======
-      "source": "/(projects/.*|.*\\.(?:png|webp|ico|jpg|jpeg|svg|webmanifest))",
->>>>>>> 80f00bc2877365e13075e263c059c91ebc77543f
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
     }
   ]
